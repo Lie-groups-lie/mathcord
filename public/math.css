@@ -1,0 +1,17 @@
+.message{font:var(--size)/1.55 "Inter Variable",Arial,sans-serif;overflow-wrap:anywhere;color:var(--ink)}
+.message h3{font-size:1.24em;letter-spacing:-.025em}
+.message p,.message h3,.message ul,.message ol{margin:0 0 .85em}
+.message>:last-child{margin-bottom:0}
+.message pre,.message code{background:#84849429;border-radius:4px;white-space:pre-wrap;padding:.15em .3em}
+.message pre{padding:.6em}
+.message pre code{background:none;padding:0}
+.message .katex{font-size:1.12em;overflow-wrap:normal}
+.message .katex-display{margin:1em 0;min-width:max-content;font-size:1.12em}
+.message li{margin:.4em 0}
+.message strong,.message em{color:inherit;font-size:inherit;letter-spacing:inherit}
+.message em{font-style:italic}
+.message.chat{line-height:1.375}
+.chat p,.chat .katex-display{margin:0 0 .45em}
+.chat .katex-display{margin-top:.45em;font-size:1em}
+.chat .katex{font-size:1.08em}
+.chat p:last-child,.chat .katex-display:last-child{margin-bottom:0}

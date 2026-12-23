@@ -1,0 +1,104 @@
+[
+  {
+    "name": "kdv",
+    "options": {
+      "width": 600,
+      "theme": "Dark",
+      "scale": 2,
+      "fontSize": 16,
+      "transparent": false,
+      "foreground": "Black"
+    },
+    "metrics": {
+      "width": 1200,
+      "height": 678,
+      "ms": 991
+    },
+    "bytes": 72453
+  },
+  {
+    "name": "algebra",
+    "options": {
+      "width": 360,
+      "theme": "Light",
+      "scale": 3,
+      "fontSize": 14,
+      "transparent": false,
+      "foreground": "Black"
+    },
+    "metrics": {
+      "width": 1080,
+      "height": 672,
+      "ms": 954
+    },
+    "bytes": 50764
+  },
+  {
+    "name": "proof",
+    "options": {
+      "width": 900,
+      "theme": "Dark",
+      "scale": 1,
+      "fontSize": 18,
+      "transparent": false,
+      "foreground": "Black"
+    },
+    "metrics": {
+      "width": 900,
+      "height": 729,
+      "ms": 1030
+    },
+    "bytes": 86412
+  },
+  {
+    "name": "wide",
+    "options": {
+      "width": 360,
+      "theme": "Dark",
+      "scale": 2,
+      "fontSize": 16,
+      "transparent": false,
+      "foreground": "Black"
+    },
+    "metrics": {
+      "width": 1130,
+      "height": 1304,
+      "ms": 1149
+    },
+    "bytes": 178574
+  },
+  {
+    "name": "clear",
+    "options": {
+      "width": 600,
+      "theme": "Light",
+      "scale": 2,
+      "fontSize": 16,
+      "transparent": true,
+      "foreground": "Black"
+    },
+    "metrics": {
+      "width": 1200,
+      "height": 678,
+      "ms": 853
+    },
+    "bytes": 78412
+  },
+  {
+    "name": "light",
+    "options": {
+      "width": 900,
+      "theme": "Light",
+      "scale": 1,
+      "fontSize": 20,
+      "transparent": false,
+      "foreground": "Black"
+    },
+    "metrics": {
+      "width": 900,
+      "height": 386,
+      "ms": 919
+    },
+    "bytes": 38655
+  }
+]

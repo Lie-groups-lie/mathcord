@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mathcord Playground</title>
+<link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/math.css">
+<header><b class="logo">∑</b><strong>Mathcord</strong><span class="divider"></span>Playground<i></i><small class="local">Local only</small><button id="help"><u data-i="BookOpen"></u> Quick guide</button></header>
+<main>
+<nav>
+<section><label>Theme</label><div id="theme" class="switch"><button class="on"><u data-i="Moon"></u>Dark</button><button><u data-i="Sun"></u>Light</button></div></section>
+<section><label>Width <small>px</small></label><div id="width" class="switch"><button>360</button><button class="on">600</button><button>900</button></div></section>
+<section><label for="size">Font size</label><select id="size"><option>14 px</option><option selected>16 px</option><option>18 px</option><option>20 px</option></select></section>
+<section><label>Scale</label><div id="scale" class="switch"><button>1×</button><button class="on">2×</button><button>3×</button></div></section>
+<section><label for="bg">Background</label><select id="bg"><option>Solid</option><option>Transparent · White</option><option>Transparent · Black</option></select></section>
+<section><label for="engine">Renderer</label><select id="engine"><option>KaTeX</option><option>KaTeX · HTML only</option></select></section>
+</nav>
+<div class="grid">
+<div class="card editor"><div class="bar"><u data-i="CodeXml"></u><b>Source</b><i></i><select id="sample" aria-label="Example"><option>KdV equation</option><option>Algebra</option><option>Long proof</option></select></div>
+<div class="edit"><pre id="lines"></pre><pre id="colors"></pre><textarea aria-label="Markdown and LaTeX" spellcheck="false" autocapitalize="off" maxlength="12000" wrap="off" id="source"></textarea></div>
+<div class="actions"><button id="reset"><u data-i="RotateCcw"></u>Reset</button><button id="copy"><u data-i="Copy"></u>Copy Source</button><i></i><small id="count"></small></div></div>
+<div class="card preview"><div class="bar tabs" id="mode"><button><u data-i="Text"></u>Raw</button><button class="on"><u data-i="PanelsTopLeft"></u>Ideal HTML</button><button><u data-i="Image"></u>Discord Payload</button><i></i><button id="expand" title="Expand preview"><u data-i="Maximize2"></u></button></div>
+<div id="discord"><div class="channel"><u data-i="Hash"></u>math-discussion<i></i><small id="tag"></small></div>
+<div class="post"><img src="/cat.svg" width="42" height="42" alt=""><div class="body"><div class="author">Alex Chen <span id="badge">APP</span><small>Today at 10:42 AM</small></div>
+<div id="scroll"><div id="content" class="message"></div><img id="payload" hidden alt="Rendered PNG attachment"></div>
+<button id="mock" hidden>View mock request</button></div></div></div></div></div>
+<footer><span id="status"></span><i></i><a id="download" download="mathcord.png"><u data-i="Download"></u>Download PNG</a></footer>
+</main>
+<dialog><form method="dialog"><button>Close</button></form><h3 id="title"></h3><pre id="details"></pre></dialog>
+<script src="/app.js"></script></html>
