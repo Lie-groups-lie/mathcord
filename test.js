@@ -18,7 +18,7 @@ const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||(exists
 try{
 const p=await b.newPage({viewport:{width:1440,height:960}})
 p.on('pageerror',e=>console.error(e.message))
-const url='http://127.0.0.1:5173'
+const url='http://127.0.0.1:'+Number(process.argv[2]??5173)
 await p.goto(url)
 await p.waitForSelector('#download[href]',{timeout:10000})
 console.log(await p.locator('#status').innerText())

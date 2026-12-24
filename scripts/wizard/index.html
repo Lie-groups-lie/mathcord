@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mathcord · 首次设置</title>
+<link rel="stylesheet" href="/setup.css">
+<main>
+<header><b>∑</b>Mathcord<small>本机设置</small></header>
+<div id="progress">01 / 03</div>
+<section id="start">
+<h1>创建你的 Discord 应用</h1>
+<p>每位自托管者只需注册一次。群成员无需安装。</p>
+<ol>
+<li><a href="https://discord.com/developers/applications" target="_blank" rel="noreferrer">打开 Discord 开发者页面 ↗</a></li>
+<li>点 <strong>New Application</strong>，输入 Mathcord，接受条款并点 <strong>Create</strong>。</li>
+<li>左侧选 <strong>Bot</strong>，点 <strong>Reset Token</strong>，验证身份并复制。已有有效 Token 可以直接使用，重置会让旧 Token 失效。</li>
+</ol>
+<label for="token">Bot Token</label>
+<input type="password" id="token" placeholder="在此粘贴一次" autocomplete="off" spellcheck="false">
+<p class="note">只用于连接 Discord。完成后凭据保存在本机 .env 文件，请勿分享或上传。</p>
+<button id="verify">验证并继续 →</button>
+</section>
+<section id="install" hidden>
+<h1>邀请 <span id="app"></span></h1>
+<p>在 Discord 中选择你管理的服务器并授权，然后回到这一页。</p>
+<label class="box"><input type="checkbox" id="manage">邀请时申请「管理 Webhook」</label>
+<p class="note">勾选可简化自动创建，但授权可能覆盖多个频道。也可以保持不勾选，稍后只在目标频道授予权限，或使用现有 Webhook。</p>
+<a id="invite" class="action" rel="noreferrer" target="_blank">在 Discord 中邀请 ↗</a>
+<button class="alt" id="refresh">已加入，查看服务器 →</button>
+</section>
+<section id="target" hidden>
+<h1>在哪里使用 /m ？</h1>
+<label for="guild">服务器</label><select id="guild"></select>
+<label for="channel">普通文字频道</label><select id="channel"></select>
+<p><a id="jump" rel="noreferrer" target="_blank" hidden>在 Discord 中核对频道 ↗</a></p>
+<label class="box"><input type="checkbox" id="manual">手动使用专用 Webhook</label>
+<div id="urlBox" hidden><p class="note">编辑所选频道 → 整合 → Webhook → 新建或选择专用 Webhook → 复制 URL。</p>
+<input id="url" type="password" aria-label="Webhook URL" autocomplete="off" placeholder="粘贴 Webhook URL"></div>
+<p id="auto" class="note">将创建或复用此 Bot 的 Mathcord Webhook。请确保 Bot 在本频道能查看频道和管理 Webhook。</p>
+<p id="summary">确认后保存配置、自检、注册或更新三个命令，并启动后台 Bot。不会发送测试消息。</p>
+<button id="finish" disabled>确认并启动 Mathcord</button>
+<button class="alt" id="back">返回邀请</button>
+</section>
+<section id="success" hidden>
+<h1>Mathcord 已就绪</h1>
+<p>回到刚才的频道，选 <strong>/m</strong>，填入 <strong>text</strong> 直接发送，或留空打开多行输入框。</p>
+<p>可以关闭本页和启动窗口了。今后双击 Mathcord.cmd 开启，Stop-Mathcord.cmd 关闭。</p>
+</section>
+<p id="message" role="status" aria-live="polite"></p>
+</main>
+<script src="/setup.js"></script>
+</html>

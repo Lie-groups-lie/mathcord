@@ -1,8 +1,11 @@
 import {createServer} from 'node:http'
+import {spawn} from 'node:child_process'
 import {readFile} from 'node:fs'
-import {parse,renderImage} from './src/renderer.js'
+import {parse,renderImage,closeBrowser} from './src/renderer.js'
+const port=Number(process.argv[2]??5173)
+if(!Number.isInteger(port)||port<0||port>65535)throw Error('Invalid port')
 let busy=0
-createServer(async(req,res)=>{
+const server=createServer(async(req,res)=>{
  const reply=(status,data)=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(data))}
  if(req.method==='GET'){
  const file=req.url==='/'?'index.html':req.url.slice(1)
@@ -29,10 +32,23 @@ createServer(async(req,res)=>{
  reply(200,{...data,ms:Math.round(performance.now()-start)})
  }catch(e){reply(400,{error:/^(Image too large|Parse timeout|Output too large)/.test(e.message)?e.message:'Render failed. Check length or simplify input.'})}
  finally{busy--}
-}).listen(5173,'127.0.0.1',()=>console.log('http://127.0.0.1:5173'))
+})
+server.once('error',error=>{
+ if(error.code!=='EADDRINUSE'||!port)throw error
+ server.listen(0,'127.0.0.1')
+})
+server.once('listening',()=>{
+ const url='http://127.0.0.1:'+server.address().port
+ console.log(url)
+ if(process.platform==='win32'&&process.argv.includes('--open')){
+  const child=spawn('explorer.exe',[url],{stdio:'ignore',windowsHide:true})
+  child.on('error',()=>console.log('请在浏览器打开上方地址。'))
+  child.unref()
+ }
+})
+server.listen(port,'127.0.0.1')
 
 process.once('SIGTERM',async()=>{
- const {browser}=await import('./src/renderer.js')
- await browser.close()
+ await closeBrowser()
  process.exit(0)
 })

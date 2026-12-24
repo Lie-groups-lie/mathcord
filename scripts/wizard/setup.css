@@ -1,0 +1,11 @@
+*{box-sizing:border-box}body{margin:0;background:#14161c;color:#e8eaf2;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:580px;margin:5vh auto;padding:28px 34px;background:#20232c;border:1px solid #333743;border-radius:20px}
+header{display:flex;gap:12px;align-items:center;font-size:21px;font-weight:700}header b{display:grid;place-items:center;width:36px;height:36px;background:#a9b3ff;color:#1c2035;border-radius:10px;font:700 24px Georgia}
+small{margin-left:auto;font-size:13px;font-weight:400;color:#b8bdca}#progress{color:#adb9ff;margin-top:30px;font:600 14px monospace;letter-spacing:2px}
+h1{font-size:26px;line-height:1.4;margin:9px 0;overflow-wrap:anywhere}p,ol{color:#c6cad7;margin:12px 0}ol{padding-left:24px}li{margin-bottom:8px}strong{color:#fff}
+input,button,select,.action{width:100%;padding:11px 14px;border:1px solid #42485a;border-radius:10px;background:#161920;color:inherit;margin-top:6px;font:inherit}
+label{display:block;margin-top:18px;font-weight:600}.box{display:flex;align-items:center;gap:10px}input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:#a9b3ff}
+a{color:#b3bfff;text-underline-offset:3px}button,.action{display:block;text-decoration:none;cursor:pointer;text-align:center;margin-top:16px;color:#131731;background:#a9b3ff;border:0;font-weight:700}
+button:hover,.action:hover{filter:brightness(1.1)}button:disabled{opacity:.45;cursor:wait}.alt{background:#313644;color:#e5e8f6;margin-top:10px}
+.note{font-size:14px;color:#adb5c9}#message{color:#ffd79f;margin-bottom:0}#message:empty{display:none}
+@media(max-width:600px){main{margin:0;border:0;border-radius:0;padding:24px;min-height:100vh}}

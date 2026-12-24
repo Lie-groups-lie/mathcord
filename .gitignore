@@ -5,3 +5,4 @@ public/app.*
 *.zip
 *.log
 .DS_Store
+.mathcord/

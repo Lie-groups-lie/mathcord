@@ -6,15 +6,13 @@
 
 ## 本地复现
 
-在项目根目录运行。已有 /usr/bin/chromium 可跳过浏览器安装，也可设置 CHROMIUM_PATH 指向兼容浏览器。Linux 中文建议安装 fonts-noto-cjk。
+安装 Node.js 24 后，Windows 可直接双击 Playground.cmd 自动打开浏览器，或在项目根目录运行以下命令。首次启动会联网准备依赖。已有 /usr/bin/chromium 可跳过浏览器安装，也可设置 CHROMIUM_PATH 指向兼容浏览器。Linux 中文建议安装 fonts-noto-cjk。
 
 ```sh
-npm ci
-npx playwright install chromium
 npm start
 ```
 
-打开 http://127.0.0.1:5173/ ，保持服务运行，在另一终端执行 `npm run test:preview`。测试会覆盖 samples 中的公开样例和截图。修改源码后重启构建。仅监听回环地址，勿将无认证服务暴露到公网。
+打开终端实际输出的本机地址。默认尝试 5173，已被占用时自动换到空闲端口。`npm start -- 0` 直接使用临时端口，`npm start -- 5180` 优先使用 5180。按 Ctrl+C 停止预览。保持服务运行时可在另一终端执行 `npm run test:preview -- 5180`，把 5180 改为实际端口。完整的 `npm test` 自行分配临时端口。测试会覆盖 samples 中的公开样例和截图。修改源码后重启构建。仅监听回环地址，勿将无认证服务暴露到公网。日常运行 Bot 无需启动此网页。
 
 - Source 下拉切换三个样例，Reset 恢复当前样例。切换、重置或刷新前请 Copy Source。编辑器通过同源 POST 把内容交给本机进程，应用不写入消息或访问第三方。高亮只是提示，解析以右栏为准。
 - Raw 为纯文本，Ideal HTML 为可选取、随容器换行的理想效果。Discord Payload 使用真实 PNG，单击切换原尺寸。View mock request 仅展示模式 A 的 JSON 和附件大小。作者、时间、APP 和频道均为示意。

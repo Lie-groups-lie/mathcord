@@ -1,9 +1,25 @@
 import {existsSync} from 'node:fs'
 import {Worker} from 'node:worker_threads'
 import {chromium} from 'playwright'
-import {build} from 'esbuild'
+import {build,stop} from 'esbuild'
 await build({entryPoints:['src/ui.js'],bundle:true,outfile:'public/app.js',loader:{'.woff2':'dataurl','.woff':'dataurl','.ttf':'dataurl'},minify:true})
-export const browser=await chromium.launch({env:Object.fromEntries(Object.entries(process.env).filter(([key])=>!key.startsWith("DISCORD_"))),executablePath:process.env.CHROMIUM_PATH||(existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)})
+await stop()
+let launch,idle,active=0
+export async function closeBrowser(){
+ clearTimeout(idle)
+ const previous=launch
+ launch=undefined
+ if(previous)await (await previous).close()
+}
+function getBrowser(){
+ if(!launch){
+  const pending=chromium.launch({env:Object.fromEntries(Object.entries(process.env).filter(([key])=>!key.startsWith("DISCORD_"))),executablePath:process.env.CHROMIUM_PATH||(existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)})
+  launch=pending
+  const reset=()=>{if(launch===pending)launch=undefined}
+  pending.then(browser=>browser.once('disconnected',reset),reset)
+ }
+ return launch
+}
 export function parse(source){
  return new Promise((resolve,reject)=>{
  const worker=new Worker(new URL('./worker.js',import.meta.url),{env:{},workerData:source,resourceLimits:{maxOldGenerationSizeMb:96}})
@@ -11,7 +27,15 @@ export function parse(source){
  worker.on('message',resolve).on('error',reject).on('exit',()=>{clearTimeout(timer);reject(Error('Parser stopped'))})
  })
 }
-export async function renderImage({width,fontSize,scale,theme,transparent,compact,foreground},html){
+export async function renderImage(options,html){
+ clearTimeout(idle)
+ active++
+ try{return await screenshot(await getBrowser(),options,html)}
+ finally{
+  if(--active===0)idle=setTimeout(()=>closeBrowser().catch(()=>{}),120000).unref()
+ }
+}
+async function screenshot(browser,{width,fontSize,scale,theme,transparent,compact,foreground},html){
  const page=await browser.newPage({viewport:{width,height:500},deviceScaleFactor:scale})
  const timer=setTimeout(()=>page.close().catch(()=>{}),8000)
  try{

@@ -3,7 +3,17 @@
   "version": "0.2.0-alpha.1",
   "description": "Self-hosted Markdown and LaTeX messages for Discord",
   "scripts": {
-    "test": "node bot.test.js && node scripts/test-preview.js",
+    "launch": "node scripts/launch.js",
+    "test:setup": "node scripts/setup.test.js",
+    "prestart": "node scripts/prepare.js",
+    "preconnect": "node scripts/prepare.js",
+    "connect": "node scripts/target.js && npm run check && npm run register && npm run up",
+    "setup": "node scripts/control.js setup",
+    "check": "node --env-file-if-exists=.env bot.js check",
+    "up": "node scripts/control.js up",
+    "status": "node scripts/control.js status",
+    "down": "node scripts/control.js down",
+    "test": "node scripts/setup.test.js && node bot.test.js && node scripts/test-preview.js",
     "start": "node server.js",
     "bot": "node --env-file-if-exists=.env bot.js",
     "register": "node --env-file-if-exists=.env bot.js register",
@@ -22,7 +32,8 @@
     "katex": "^0.19.1",
     "lucide": "^1.95.0",
     "markdown-it": "^15.2.0",
-    "playwright": "^1.66.1"
+    "playwright": "^1.66.1",
+    "undici": "^6.29.2"
   },
   "private": true,
   "engines": {
