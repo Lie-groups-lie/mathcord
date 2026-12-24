@@ -10,7 +10,7 @@ const fail=message=>{throw new Notice(message)}
 const files=new Map([['/',['index.html','text/html']],['/setup.js',['setup.js','text/javascript']],['/setup.css',['setup.css','text/css']]])
 const pick=items=>items.filter(item=>id(item.id)).map(({id,name})=>({id,name}))
 
-export function createSetup({request=fetch,save,finish}){
+export function createSetup({request=fetch,save,finish,preparation=()=>'ready'}){
  const key=randomBytes(32).toString('hex')
  let token,app,servers=[],channels=[],selected,saved=false,finished=false,busy=false
  async function api(path,body){
@@ -21,7 +21,7 @@ export function createSetup({request=fetch,save,finish}){
   })
   if(response.status===401)fail('Bot Token 无效。请在 Bot 页复制最新的 Token，不要使用 Application ID 或 Client Secret。')
   if(response.status===429)fail('Discord 请求较多，请稍后再试。')
-  if(response.status===403&&path.endsWith('/webhooks'))fail('Bot 缺少管理 Webhook 权限。可仅在目标频道授予，或展开下方选项，粘贴专用 Webhook 地址。')
+  if(response.status===403&&path.endsWith('/webhooks'))fail('Bot 缺少管理 Webhook 权限。请在「编辑频道 → 权限」为 Bot 允许「管理 Webhook」，再点「重新检查」，或改用手动方式。')
   if(response.status===403||response.status===404)fail('无法访问目标。请检查 Bot 已加入该服务器，并能查看所选频道。')
   if(!response.ok)fail('Discord 请求失败。请稍后重试。')
   return response.json()
@@ -58,12 +58,17 @@ export function createSetup({request=fetch,save,finish}){
     return {...c,name:(parent?parent.name+' / ':'')+'#'+c.name}
    })}
   }
-  if(route!=='/finish')fail('请重新打开向导。')
+  if(route!=='/finish'&&route!=='/check')fail('请重新打开向导。')
+  if(route==='/finish'&&preparation()!=='ready')fail('本机安装尚未完成，请检查启动窗口。')
   if(!saved){
    const {guild,channel,manual}=data
    if(guild!==selected||!channels.some(c=>c.id===channel))fail('请选择刚刚列出的文字频道。')
    const target=await api('/channels/'+channel)
    if(target.type!==0||target.guild_id!==guild)fail('频道已更改，请重新选择。')
+   if(route==='/check'){
+    if(manual!==true)await api('/channels/'+channel+'/webhooks')
+    return {ok:true}
+   }
    let url
    if(manual===true){
     url=data.url
@@ -101,6 +106,7 @@ export function createSetup({request=fetch,save,finish}){
   }
   if(req.method!=='POST'||req.headers.origin!=='http://'+host||req.headers['x-setup-key']!==key||
     req.headers['content-type']!=='application/json')return json(403,{})
+  if(req.url==='/status')return json(200,{stage:preparation()})
   if(busy)return json(409,{error:'设置进行中，请稍候。'})
   busy=true
   try{

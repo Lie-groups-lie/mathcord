@@ -1,4 +1,9 @@
 *{box-sizing:border-box}body{margin:0;background:#14161c;color:#e8eaf2;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+[hidden]{display:none!important}
+#stage,#permission{color:#a9dfca;font-size:14px;margin-top:8px}
+#permission.error,#stage.error{color:#ffd79f}
+#message{position:sticky;bottom:6px;background:#28242a;border-radius:8px;padding:8px 12px}
+@media(max-height:800px){main{margin:8px auto!important;padding:16px 24px!important}#progress{margin-top:12px!important}label{margin-top:10px!important}}
 main{max-width:580px;margin:5vh auto;padding:28px 34px;background:#20232c;border:1px solid #333743;border-radius:20px}
 header{display:flex;gap:12px;align-items:center;font-size:21px;font-weight:700}header b{display:grid;place-items:center;width:36px;height:36px;background:#a9b3ff;color:#1c2035;border-radius:10px;font:700 24px Georgia}
 small{margin-left:auto;font-size:13px;font-weight:400;color:#b8bdca}#progress{color:#adb9ff;margin-top:30px;font:600 14px monospace;letter-spacing:2px}

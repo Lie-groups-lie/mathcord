@@ -10,7 +10,7 @@ if(Number(process.versions.node.split('.')[0])<24){
  console.error('Mathcord 需要 Node.js 24 或更高版本。')
  process.exit(1)
 }
-if(!existsSync('node_modules')){
+if(!existsSync('node_modules/playwright/cli.js')){
  console.log('首次运行，正在按锁文件安装依赖…')
  run(process.env.npm_execpath,'ci','--no-fund','--no-audit')
 }
@@ -24,6 +24,7 @@ if(process.env.CHROMIUM_PATH){
   process.exit(1)
  }
 }else if(!existsSync('/usr/bin/chromium')){
+ process.send?.('chromium')
  process.env.PLAYWRIGHT_SKIP_BROWSER_GC='1'
  run('node_modules/playwright/cli.js','install','chromium','--only-shell')
 }

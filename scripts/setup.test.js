@@ -10,7 +10,8 @@ const webhook={id:'444444444444444444',type:1,user:{id:app},name:'Mathcord',guil
 const link='https://discord.com/api/webhooks/'+webhook.id+'/'+secret
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||(existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)})
 async function test(mode){
- let posts=0,saves=0,starts=0,wrong=mode==='manual'
+ let posts=0,saves=0,starts=0,wrong=mode==='manual',joined=false
+ let stage=mode==='auto'?'dependencies':'ready'
  const request=async(url,init)=>{
   assert.equal(new URL(url).origin,'https://discord.com')
   const path=new URL(url).pathname.slice('/api/v10'.length)
@@ -20,7 +21,7 @@ async function test(mode){
   }
   assert.equal(init.headers.Authorization,'Bot '+token)
   if(path==='/applications/@me')return Response.json({id:app,name:'Mock Mathcord'})
-  if(path==='/users/@me/guilds')return Response.json([{id:guild,name:'Mock Guild'}])
+  if(path==='/users/@me/guilds')return Response.json(joined?[{id:guild,name:'Mock Guild'}]:[])
   const target={id:channel,guild_id:guild,type:0,name:'math'}
   if(path==='/guilds/'+guild+'/channels')return Response.json([target,{...target,type:2,name:'voice'}])
   if(path==='/channels/'+channel)return Response.json(target)
@@ -31,7 +32,7 @@ async function test(mode){
   }
   throw Error('Unexpected request')
  }
- const {server,link:address}=createSetup({request,save:data=>{
+ const {server,link:address}=createSetup({request,preparation:()=>stage,save:data=>{
   assert.deepEqual(data,{token,guild,channel,url:link})
   saves++
  },finish:async()=>++starts>1})
@@ -62,15 +63,28 @@ async function test(mode){
   assert.equal((await invite()).searchParams.get('permissions'),'0')
   await page.check('#manage')
   assert.equal((await invite()).searchParams.get('permissions'),'536870912')
-  await page.click('#refresh')
+  await page.waitForSelector('#install:not([inert])')
+  joined=true
+  if(mode==='auto'){
+   await page.evaluate(()=>document.querySelector('#invite').addEventListener('click',e=>e.preventDefault()))
+   await page.click('#invite')
+  }else await page.click('#refresh')
   await page.waitForSelector('#channel option[value="'+channel+'"]',{state:'attached'})
   assert.equal(await page.locator('#channel option').count(),2)
   assert.equal(await page.isDisabled('#finish'),true)
   assert.equal((await raw('/finish',{guild,channel:'wrong',manual:false})).status,400)
   await page.selectOption('#channel',channel)
+  if(mode==='auto'){
+   await page.getByText(/权限已通过/).waitFor()
+   assert.equal(await page.isDisabled('#finish'),true)
+   assert.equal((await raw('/finish',{guild,channel,manual:false})).status,400)
+   stage='ready'
+   await page.waitForSelector('#finish:enabled')
+  }
+  assert.equal(posts+saves+starts,0)
   if(mode==='manual'){
-   await page.click('#finish')
    await page.getByText(/Bot 缺少管理/).waitFor()
+   assert.equal(await page.isDisabled('#finish'),true)
    await page.check('#manual')
    await page.fill('#url',link)
    await page.click('#finish')

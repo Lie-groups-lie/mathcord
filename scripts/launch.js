@@ -38,11 +38,13 @@ async function main(){
   console.error('已有部分自定义 .env，向导不会覆盖。请按 BOT.md 手动补齐并运行 npm run connect，或先备份并移走 .env。')
   return false
  }
- if(!complete||!existsSync('node_modules/playwright/cli.js')){
-  if(!await run('scripts/prepare.js'))return false
+ if(complete){
+  if(!existsSync('node_modules/playwright/cli.js')&&!await run('scripts/prepare.js'))return false
+  return finish()
  }
- if(complete)return finish()
+ let stage='dependencies'
  const {server,link}=createSetup({
+  preparation:()=>stage,
   save({token,guild,channel,url}){
    if(instance()||initial!==read())throw Error()
    mkdirSync('.mathcord',{recursive:true,mode:0o700})
@@ -54,6 +56,10 @@ async function main(){
  })
  server.listen(0,'127.0.0.1')
  await once(server,'listening')
+ const installer=spawn(process.execPath,['scripts/prepare.js'],{stdio:['ignore','inherit','inherit','ipc']})
+ installer.on('message',step=>{if(step==='chromium')stage=step})
+ installer.on('error',()=>{stage='failed'})
+ installer.on('close',code=>{stage=code===0?'ready':'failed'})
  const url=link()
  console.log('仅在自己的电脑打开以下一次性链接。请勿分享。设置完成后网页服务自动关闭。\n'+url)
  if(process.platform==='win32')spawn('explorer.exe',[url],{stdio:'ignore',windowsHide:true}).on('error',()=>console.log('请手动打开上方链接。')).unref()
